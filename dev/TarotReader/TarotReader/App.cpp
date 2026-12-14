@@ -12,6 +12,10 @@
 App::App() : reading(deck)
 {
 	std::srand(static_cast<unsigned int>(std::time(nullptr)));
+	if (deck.IsLoaded())
+	{
+		reading.LoadHistory("data/reading_history.txt");
+	}
 }
 void App::Run()
 {

@@ -20,6 +20,9 @@ void ReadingRecord::Display() const
 {
 	ConsoleColor::Print(readingType + "\n", ConsoleColor::Ink::Purple);
 	std::cout << "\n";
+	ConsoleColor::Print("Date: ",ConsoleColor::Ink::Cyan);
+
+	std::cout<< date<< "\n\n";
 	ConsoleColor::Print("Question: ", ConsoleColor::Ink::Yellow);
 	std::cout << question << "\n\n";
 	for (size_t i = 0; i < cardNames.size(); i++)
