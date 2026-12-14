@@ -51,6 +51,7 @@ void TarotReading::OneCardReading()
 	ReadingRecord record("ONE-CARD READING", question, GetCurrentDate());
 	record.AddCard("", card.GetName(), isReversed);
 	history.push_back(record);
+	SaveHistory("data/reading_history.txt");
 }
 void TarotReading::ThreeCardReading()
 {
@@ -84,6 +85,7 @@ void TarotReading::ThreeCardReading()
 	record.AddCard("PRESENT", present.GetName(), presentReversed);
 	record.AddCard("FUTURE", future.GetName(), futureReversed);
 	history.push_back(record);
+	SaveHistory("data/reading_history.txt");
 
 }
 
@@ -200,4 +202,32 @@ std::string TarotReading::GetCurrentDate() const
 	std::ostringstream date;
 	date << std::setfill('0') << std::setw(2) << localTime.tm_mon + 1 << "/" << std::setw(2) << localTime.tm_mday << "/" << localTime.tm_year + 1900;
 	return date.str();
+}
+
+void TarotReading::SaveHistory(const std::string& fileName) 
+{
+	std::ofstream outputFile(fileName);
+	if (!outputFile.is_open())
+	{
+		ConsoleColor::Print("\nThe reading history could not be saved.\n", ConsoleColor::Ink::Red);
+		return;
+	}
+	for (const ReadingRecord& record :history)
+	{
+		outputFile << "READING\n";
+		outputFile << record.GetReadingType() << "\n";
+		outputFile << record.GetDate() << "\n";
+		outputFile << record.GetQuestion() << "\n";
+		outputFile << record.GetCardCount() << "\n";
+		for (int i = 0; i < record.GetCardCount(); i++)
+		{
+			outputFile << record.GetPosition(i)<<"|"<<record.GetCardName(i)<<"|"<<record.GetReversedState(i) << "\n";
+		}
+		outputFile << "END\n";
+	}
+	outputFile.close();
+	if (!outputFile)
+	{
+		ConsoleColor::Print("\nReading histroy could not be fully written.\n", ConsoleColor::Ink::Red);
+	}
 }
