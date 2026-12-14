@@ -5,6 +5,10 @@
 #include "Sound.h"
 
 #include <cstdlib>
+#include <ctime>
+#include <sstream>
+#include <fstream>
+#include <stdexcept>
 #include <iomanip>
 #include <iostream>
 #include <string>
@@ -44,7 +48,7 @@ void TarotReading::OneCardReading()
 	card.DisplayReading(isReversed);
 	ConsoleColor::Print("\nYour question: ", ConsoleColor::Ink::Yellow);
 	std::cout << question << "\n";
-	ReadingRecord record("ONE-CARD READING", question);
+	ReadingRecord record("ONE-CARD READING", question, GetCurrentDate());
 	record.AddCard("", card.GetName(), isReversed);
 	history.push_back(record);
 }
@@ -75,7 +79,7 @@ void TarotReading::ThreeCardReading()
 	ConsoleColor::Print("\n========================================\n", ConsoleColor::Ink::Purple);
 	ConsoleColor::Print("Your question:\n", ConsoleColor::Ink::Yellow);
 	std::cout << question << "\n";
-	ReadingRecord record("PAST - PRESENT - FUTURE", question);
+	ReadingRecord record("PAST - PRESENT - FUTURE", question, GetCurrentDate());
 	record.AddCard("PAST", past.GetName(), pastReversed);
 	record.AddCard("PRESENT", present.GetName(), presentReversed);
 	record.AddCard("FUTURE", future.GetName(), futureReversed);
@@ -184,4 +188,16 @@ void TarotReading::DisplayHistory() const
 		history[i].Display();
 		std::cout << "\n";
 	}
+}
+
+std::string TarotReading::GetCurrentDate() const
+{
+	std::time_t currentTime = std::time(nullptr);
+
+	std::tm localTime{};
+
+	localtime_s(&localTime,&currentTime);
+	std::ostringstream date;
+	date << std::setfill('0') << std::setw(2) << localTime.tm_mon + 1 << "/" << std::setw(2) << localTime.tm_mday << "/" << localTime.tm_year + 1900;
+	return date.str();
 }

@@ -59,7 +59,7 @@ int ReadingRecord::GetCardCount() const
 }
 std::string ReadingRecord::GetPosition(int index) const
 {
-	return positons.at(index);
+	return positions.at(index);
 }
 std::string ReadingRecord::GetCardName(int index) const
 {
