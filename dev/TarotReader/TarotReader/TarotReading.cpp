@@ -41,6 +41,7 @@ void TarotReading::OneCardReading()
 	Sound::Play(TarotConstants::ShuffleSound, false);
 	const TarotCard& card = deck.DrawCard();
 	bool isReversed = DetermineOrientation();
+	std::cout << std::flush;
 	Sound::Play(TarotConstants::RevealSound);
 	ConsoleColor::Print("\nYour card is...\n", ConsoleColor::Ink::Cyan);
 	ConsoleColor::Print(card.GetAsciiArt(), ConsoleColor::Ink::Purple);
@@ -62,7 +63,7 @@ void TarotReading::ThreeCardReading()
 	std::string question = Input::GetString("Enter your question or intention:\n");
 	ConsoleColor::Print("The cards are shuffling...\n", ConsoleColor::Ink::Purple);
 	std::cout << std::flush;
-	Sound::Play(TarotConstants::ShuffleSound, false);
+	Sound::Play(TarotConstants::ShuffleSound,false);
 	std::vector<int> selectedCards = deck.DrawUniqueCards(3);
 	const TarotCard& past = deck.GetCard(selectedCards[0]);
 	const TarotCard& present = deck.GetCard(selectedCards[1]);
@@ -71,7 +72,7 @@ void TarotReading::ThreeCardReading()
 	bool pastReversed = DetermineOrientation();
 	bool presentReversed = DetermineOrientation();
 	bool futureReversed = DetermineOrientation();
-	
+	std::cout << std::flush;
 	Sound::Play(TarotConstants::RevealSound);
 	DisplayThreeCardSpread(past, pastReversed, present, presentReversed, future, futureReversed);
 	DisplayMeaning("PAST", past, pastReversed);

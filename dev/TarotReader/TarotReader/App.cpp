@@ -19,19 +19,21 @@ App::App() : reading(deck)
 }
 void App::Run()
 {
+	if (!deck.IsLoaded())
+	{
+		ConsoleColor::Print("\nThe tarot deck could not be loaded.\n", ConsoleColor::Ink::Red);
+		ConsoleColor::Print("\nThe program cannot continue.\n", ConsoleColor::Ink::Red);
+		Input::WaitForEnter();
+		return;
+	}
+
 	DisplayWelcome();
 	Sound::Play(TarotConstants::WelcomeSound);
 	int choice = 0;
 
 	while (choice != TarotConstants::MenuMax)
 	{
-		if (!deck.IsLoaded())
-		{
-			ConsoleColor::Print("\nThe tarot deck could not be loaded.\n", ConsoleColor::Ink::Red);
-			ConsoleColor::Print("\nThe program cannot continue.\n", ConsoleColor::Ink::Red);
-			Input::WaitForEnter();
-			return;
-		}
+	
 		DisplayMenu();
 
 		choice = Input::GetNumber("Choose your path: ", TarotConstants::MenuMin, TarotConstants::MenuMax);
@@ -55,7 +57,7 @@ void App::Run()
 			break;
 		case 6:
 			std::cout << "\nThe cards have spoken. Until next time.\n";
-			std::cout << std::flush;
+
 			Sound::Play(TarotConstants::GoodbyeSound, false);
 			break;
 		default:
@@ -65,10 +67,8 @@ void App::Run()
 
 		if (choice != TarotConstants::MenuMax)
 		{
-			//Sound::Loop(TarotConstants::AmbientSound);
 			Input::WaitForEnter();
 			ClearScreen();
-			//Sound::Stop();
 		}
 	}
 }

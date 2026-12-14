@@ -1,4 +1,5 @@
 #include "Sound.h"
+#include "TarotConstants.h"
 
 #include <Windows.h>
 #include <mmsystem.h>
@@ -26,4 +27,9 @@ void Sound::Loop(const std::string& fileName)
 void Sound::Stop()
 {
 	PlaySoundA(nullptr, nullptr, 0);
+}
+void Sound::PlayAndResume(const std::string& fileName)
+{
+	Play(fileName, false);
+	Loop(TarotConstants::AmbientSound);
 }
