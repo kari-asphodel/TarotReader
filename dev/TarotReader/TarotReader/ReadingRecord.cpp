@@ -3,10 +3,11 @@
 
 #include <iostream>
 
-ReadingRecord::ReadingRecord(const std::string& readingType, const std::string& question)
+ReadingRecord::ReadingRecord(const std::string& readingType, const std::string& question, const std::string& date)
 {
 	this->readingType = readingType;
 	this->question = question;
+	this->date = date;
 }
 void ReadingRecord::AddCard(const std::string& position, const std::string& cardName, bool isReversed)
 {
@@ -38,4 +39,33 @@ void ReadingRecord::Display() const
 		}
 	}
 	ConsoleColor::Print("----------------------------------------\n",ConsoleColor::Ink::Purple);
+}
+
+std::string ReadingRecord::GetReadingType() const
+{
+	return readingType;
+}
+std::string ReadingRecord::GetQuestion() const
+{
+	return question;
+}
+std::string ReadingRecord::GetDate() const
+{
+	return date;
+}
+int ReadingRecord::GetCardCount() const
+{
+	return static_cast<int>(cardNames.size());
+}
+std::string ReadingRecord::GetPosition(int index) const
+{
+	return positons.at(index);
+}
+std::string ReadingRecord::GetCardName(int index) const
+{
+	return cardNames.at(index);
+}
+bool ReadingRecord::GetReversedState(int index) const
+{
+	return reversedStates.at(index);
 }
