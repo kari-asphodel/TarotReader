@@ -4,9 +4,10 @@ bool IsAlive(int health)
     {
         return true;      
     }
+    return false;
 }
 // What is the actual bug?
-// A. The function does not return a `bool` when `health <= 0`.
+// A. The function does not return a `bool` when `health <= 0`. - THIS ONE
 // B. The function always returns `false` for zero health.
 // C. `bool` functions cannot contain `if` statements.
 // D. The function must be declared `void` to return `true`.

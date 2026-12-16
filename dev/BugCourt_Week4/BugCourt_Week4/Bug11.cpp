@@ -4,17 +4,22 @@
 void Bug11()
 {
 	std::ifstream file("save.txt");
-
+	if(file.is_open())
+	{
 	std::string playerName;
 	int level;
 
 	file >> playerName;
 	file >> level;
-
+	}
+	else
+	{
+		std::cout << "no save file found.";
+	}
 	std::cout << playerName << " Level " << level;
 }
 // What is the actual bug?
-// A. The file is read without checking whether it opened or extraction succeeded.
+// A. The file is read without checking whether it opened or extraction succeeded. - THIS ONE
 // B. ifstream automatically creates a missing save file.
 // C. The program is guaranteed to print Level 0.
 // D. A file must always be opened with ofstream to read it.
