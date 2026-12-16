@@ -67,3 +67,30 @@ ONE-CARD READING
 1
 |The Chariot|1
 END
+READING
+PAST - PRESENT - FUTURE
+12/16/2026
+how will christmas break affect the project Branden is working on?
+3
+PAST|Judgement|1
+PRESENT|The Chariot|1
+FUTURE|The Sun|0
+END
+READING
+PAST - PRESENT - FUTURE
+12/16/2026
+how will the entire COS1 class do after the final turn in?
+3
+PAST|The Moon|0
+PRESENT|The Hierophant|0
+FUTURE|The Magician|1
+END
+READING
+PAST - PRESENT - FUTURE
+12/16/2026
+will breven have trouble on his flight home - missouri?
+3
+PAST|The Tower|0
+PRESENT|The Magician|0
+FUTURE|The World|1
+END
